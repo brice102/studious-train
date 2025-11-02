@@ -1,0 +1,337 @@
+/* ===========================
+   🌐 STYLE GLOBAL
+=========================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #f4f4f4;
+  color: #333;
+  overflow-x: hidden;
+  background-image: url("c:\Users\TRUST IN GOD\Desktop\p15\p6\IMAGE\car4.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: white;
+  height: 100wh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===========================
+   🔝 HEADER + NAVIGATION
+=========================== */
+header {
+  background: linear-gradient(90deg, #1a1a1a, #222);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+#main-image{
+  height: 58px;
+
+  font-weight: normal;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 150px 0 40px 0;
+  margin-bottom: 20px;
+  max-width: 110%;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -3px;
+  left: 0;
+  background: #ffb703;
+  transition: width 0.3s;
+}
+
+nav a:hover::after,
+nav a.active::after {
+  width: 100%;
+}
+
+nav a:hover {
+  color: #ffb703;
+}
+
+/* ===========================
+   🏠 PAGE D'ACCUEIL
+=========================== */
+.hero {
+  background: url("https://cdn.pixabay.com/photo/2017/03/27/13/52/car-2179220_1280.jpg") center/cover no-repeat;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  animation: fadeInUp 1.5s ease;
+}
+
+.hero-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  background: hsl(23, 100%, 51%);
+  color: rgb(5, 23, 60);
+  padding: 12px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  transition-duration: 2s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn:hover {
+  background: linear-gradient(to right,rgb(51,112,210),rgb(239,74,74),rgb(179, 93, 174));
+  transform: scale(1.05);
+}
+
+/* Animation d’apparition */
+@keyframes fadeInUp {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===========================
+   🚗 PAGE VOITURES
+=========================== */
+.cars-section {
+  padding: 80px 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.cars-section h2 {
+  font-size: 2.3rem;
+  color: #1a1a1a;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.cars-section h2::after {
+  content: "";
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: #ffb703;
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+.car-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.car-card {
+  background: white;
+  width: 300px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  transform: translateY(0);
+}
+
+.car-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+.car-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.car-card h3 {
+  margin: 15px 0 5px 0;
+  color: #222;
+}
+
+.car-card p {
+  padding: 0 15px 15px 15px;
+  color: #555;
+}
+
+/* ===========================
+   📅 PAGE RÉSERVATION
+=========================== */
+.reservation-section {
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #f8f8f8, #ececec);
+  text-align: center;
+}
+
+.reservation-section h2 {
+  font-size: 2.3rem;
+  margin-bottom: 25px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  max-width: 400px;
+  margin: auto;
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  animation: fadeInUp 1s ease;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: #ffb703;
+  box-shadow: 0 0 5px rgba(255,183,3,0.6);
+  outline: none;
+}
+
+/* ===========================
+   ✉️ PAGE CONTACT
+=========================== */
+.contact-section {
+  padding: 80px 20px;
+  text-align: center;
+  background: white;
+}
+
+.contact-section h2 {
+  font-size: 2.3rem;
+  margin-bottom: 20px;
+}
+
+.contact-section p {
+  font-size: 1.1rem;
+  margin: 8px 0;
+  color: #444;
+}
+
+/* ===========================
+   ⚙️ FOOTER
+=========================== */
+footer {
+  background: #1a1a1a;
+  color: #ccc;
+  text-align: center;
+  padding: 30px;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+/* ===========================
+   🤖 CHATBOT DESIGN
+=========================== */
+#chatbot {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  background: black;
+  border: 1px solid black;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 2000;
+}
+
+#chat-header {
+  background: linear-gradient(90deg, #1a1a1a, #333);
+  color: black;
+  padding: 10px;
+  font-weight: 600;
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+  text-align: center;
+  cursor: pointer;
+}
+
+#chat-body {
+  padding: 10px;
+  height: 220px;
+  overflow-y: auto;
+  forced-color-adjust:none; 
+}

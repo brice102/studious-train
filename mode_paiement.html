@@ -1,0 +1,223 @@
+<?php include'config.php'?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paiement - Location de Voiture</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* 🎨 Style spécifique à la page paiement */
+    .payment-section {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #f50707, #f50505);
+      text-align: center;
+    }
+
+    .payment-section h2 {
+      font-size: 2.3rem;
+      color: #1a1a1a;
+      margin-bottom: 30px;
+    }
+
+    .payment-options {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .payment-card {
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 15px;
+      width: 260px;
+      padding: 25px 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .payment-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+    .payment-card.selected {
+      border-color: #ffb703;
+      box-shadow: 0 8px 20px rgba(255,183,3,0.4);
+    }
+
+    .payment-card img {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      margin-bottom: 10px;
+    }
+
+    .payment-card h3 {
+      margin: 10px 0 5px 0;
+      color: #222;
+    }
+
+    .payment-form {
+      display: none;
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: left;
+      animation: fadeInUp 0.5s ease;
+    }
+
+    .payment-form.active {
+      display: block;
+    }
+
+    .payment-form label {
+      font-weight: 600;
+      color: #333;
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 5px;
+    }
+
+    .payment-form input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      transition: 0.3s;
+    }
+
+    .payment-form input:focus {
+      border-color: #ffb703;
+      box-shadow: 0 0 5px rgba(255,183,3,0.6);
+      outline: none;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======= HEADER ======= -->
+  <header>
+    <h1>AutoLoc</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="voiture.html">Voitures</a></li>
+        <li><a href="reservation.html">Réservation</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="paiement.html" class="active">Paiement</a></li>
+        
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ======= SECTION PAIEMENT ======= -->
+  <section class="payment-section">
+    <h2>Choisissez votre mode de paiement</h2>
+    <p>Sélectionnez une méthode pour finaliser votre réservation.</p>
+
+    <div class="payment-options">
+      <div class="payment-card" data-mode="orange">
+        <img src="https://th.bing.com/th/id/OIP.OLupA6vPsbCqtzXvsYHzFAHaD4?o=7&cb=12rm=3&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Orange Money" />
+        <h3>Orange Money</h3>
+        <p>Payez rapidement via Orange.</p>
+      </div>
+
+      <div class="payment-card" data-mode="mobile">
+        <img src="https://www.bing.com/images/search?view=detailV2&ccid=kOze%2fbQT&id=3B6685CB101A9AF54EED31D93918482F0F98EEFE&thid=OIP.kOze_bQTScdhY9VTM0oWFAHaHa&mediaurl=https%3a%2f%2fseeklogo.com%2fimages%2fM%2fmtn-mobile-money-logo-AD1D8B5CE4-seeklogo.com.png&cdnurl=https%3a%2f%2fth.bing.com%2fth%2fid%2fR.90ecdefdb41349c76163d553334a1614%3frik%3d%252fu6YDy9IGDnZMQ%26pid%3dImgRaw%26r%3d0&exph=600&expw=600&q=logo+mobile+money+png&FORM=IRPRST&ck=9C0DA7BF6FD4EA1C769C69C2434318A2&selectedIndex=0&itb=0" alt="Mobile Money" />
+        <h3>Mobile Money</h3>
+        <p>Paiement sécurisé via MTN.</p>
+      </div>
+
+      <div class="payment-card" data-mode="carte">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Carte Bancaire" />
+        <h3>Carte Bancaire</h3>
+        <p>Visa / MasterCard acceptées.</p>
+      </div>
+    </div>
+
+    <!-- FORMULAIRES -->
+    <form id="form-orange" class="payment-form">
+      <h3>Paiement via Orange Money 📱</h3>
+      <label>Numéro de téléphone :</label>
+      <input type="text" placeholder="Ex: 690000000" required />
+      <button type="button" class="btn" onclick="confirmPayment('Orange Money')">Payer maintenant</button>
+    </form>
+
+    <form id="form-mobile" class="payment-form">
+      <h3>Paiement via Mobile Money 💰</h3>
+      <label>Numéro de téléphone :</label>
+      <input type="text" placeholder="Ex: 674000000" required />
+      <button type="button" class="btn" onclick="confirmPayment('Mobile Money')">Payer maintenant</button>
+    </form>
+
+    <form id="form-carte" class="payment-form">
+      <h3>Paiement par Carte Bancaire 💳</h3>
+      <label>Numéro de carte :</label>
+      <input type="text" maxlength="16" placeholder="XXXX XXXX XXXX XXXX" required />
+      <label>Date d’expiration :</label>
+      <input type="month" required />
+      <label>Code CVV :</label>
+      <input type="text" maxlength="3" placeholder="XXX" required />
+      <button type="button" class="btn" onclick="confirmPayment('Carte Bancaire')">Payer maintenant</button>
+    </form>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer>
+    <p>&copy; 2025 AutoLoc. Tous droits réservés.</p>
+  </footer>
+
+  <!-- ======= CHATBOT IA ======= -->
+  <div id="chatbot">
+    <div id="chat-header">Assistant IA - Location Auto</div>
+    <div id="chat-body"></div>
+    <div id="chat-input">
+      <input type="text" id="userInput" placeholder="Posez votre question..." />
+      <button id="sendBtn">Envoyer</button>
+    </div>
+  </div>
+  <button id="chatBtn">💬 assistance virtuelle</button>
+
+  <script src="script.js"></script>
+
+  <script>
+    // =============================
+    // 🎯 Sélection d'un mode de paiement
+    // =============================
+    const cards = document.querySelectorAll('.payment-card');
+    const forms = document.querySelectorAll('.payment-form');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        // retirer la sélection
+        cards.forEach(c => c.classList.remove('selected'));
+        forms.forEach(f => f.classList.remove('active'));
+
+        // activer la bonne carte et le bon formulaire
+        card.classList.add('selected');
+        const mode = card.getAttribute('data-mode');
+        document.getElementById(`form-${mode}`).classList.add('active');
+      });
+    });
+
+    function confirmPayment(mode) {
+      alert(`✅ Paiement par ${mode} effectué avec succès ! Merci pour votre confiance.`);
+      cards.forEach(c => c.classList.remove('selected'));
+      forms.forEach(f => f.classList.remove('active'));
+    }
+  </script>
+
+</body>
+</html>

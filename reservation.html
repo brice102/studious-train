@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Réservation - AutoRent</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<!-- 🤖 Chatbot IA -->
+<div id="chatbot">
+  <div id="chat-header">Assistant IA - Location Auto</div>
+  <div id="chat-body"></div>
+  <div id="chat-input">
+    <input type="text" id="userInput" placeholder="Posez votre question..." />
+    <button id="sendBtn">Envoyer</button>
+  </div>
+</div>
+
+<button id="chatBtn">💬 asssistance virtuelle</button>
+
+<script src="script.js"></script>
+
+<body>
+
+<header>
+  <h1>AutoRent</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="voiture.html">Voitures</a></li>
+      <li><a href="reservation.html" class="active">Réservation</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="mode_paiement.html">paiement</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="reservation-section">
+  <h2>Réserver une voiture</h2>
+  <form id="reservationForm">
+    <input type="text" id="nom" placeholder="Votre nom" required>
+    <input type="email" id="email" placeholder="Votre email" required>
+    <input type="date" id="dateDebut" required>
+    <input type="date" id="dateFin" required>
+    <select id="voitureChoisie" required>
+      <option value="">Choisir une voiture</option>
+      <option>Peugeot 208</option>
+      <option>BMW Série 3</option>
+      <option>Range Rover Evoque</option>
+      <option>prado</option>
+      <option>mercedes</option>
+      <option>ferrari</option>
+    </select>
+    <button type="submit" class="btn">Valider la réservation</button>
+  </form>
+</section>
+
+<footer>
+  <p>&copy; 2025 AutoRent | Tous droits réservés</p>
+</footer>
+
+<script src="script.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

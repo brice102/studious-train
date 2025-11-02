@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Connexion - Location de voiture</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Se connecter</h2>
+    <form id="loginForm">
+  <input type="email" name="email" placeholder="Adresse email" required>
+  <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
+  <button type="submit">Connexion</button>
+</form>
+
+<script>
+  // Script de redirection
+  document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // empêche le rechargement de la page
+    // ici tu peux ajouter une vérification simple si tu veux
+    alert("Connexion réussie !");
+    window.location.href = "index.html"; // redirection vers ta page d'accueil
+  });
+</script>

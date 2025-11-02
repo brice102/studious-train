@@ -1,0 +1,30 @@
+<?php
+$connexion = new PDO('mysql:local=127.0.0.1;dbname=users_base1','root','');
+    if($connexion){
+        echo"conncter";
+    }
+    if(isset($_POST['se connecter']))
+    
+
+?>
+    
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription - Location de voiture</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Créer un compte</h2>
+    <form action="#">
+      <input type="text" name="nom" placeholder="Nom complet" required>
+      <input type="email" name="email" placeholder="Adresse email" required>
+      <input type="password" name="mot_de_passe" placeholder="Mot de passe" required>
+      <button type="submit">S'inscrire</button>
+    </form>
+    <p>Déjà un compte ? <a href="connexion.html">Se connecter</a></p>
+  </div>
+</body>
+</html>
